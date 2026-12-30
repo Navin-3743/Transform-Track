@@ -1,0 +1,639 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   FitTrack Design System Stylesheet
+   Apple Health / Fitbit-inspired precision fitness UI tokens, light & dark
+   themes, responsive layout grids, surface primitives, motion, and print.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tailwind v4 Theme Mapping
+   -------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-ft-bg: var(--ft-bg);
+  --color-ft-card: var(--ft-card);
+  --color-ft-card-subtle: var(--ft-card-subtle);
+  --color-ft-border: var(--ft-border);
+  --color-ft-text: var(--ft-text);
+  --color-ft-text-muted: var(--ft-text-muted);
+  --color-ft-primary: var(--ft-primary);
+  --color-ft-secondary: var(--ft-secondary);
+  --color-ft-accent: var(--ft-accent);
+  --color-ft-danger: var(--ft-danger);
+}
+
+/* --------------------------------------------------------------------------
+   2. Design Tokens — Light Mode (Default)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --ft-bg: #F5F7FA;
+  --ft-card: #FFFFFF;
+  --ft-card-elevated: #FFFFFF;
+  --ft-card-subtle: #F8FAFC;
+  --ft-input-bg: #F5F7FA;
+  --ft-glass: rgba(255, 255, 255, 0.86);
+  --ft-overlay: rgba(15, 23, 42, 0.42);
+  --ft-skeleton-base: #E2E8F0;
+  --ft-skeleton-shine: #F1F5F9;
+
+  /* Brand & Semantic Accents */
+  --ft-primary: #16A34A;
+  --ft-primary-hover: #15803D;
+  --ft-primary-soft: rgba(22, 163, 74, 0.10);
+  --ft-secondary: #0EA5E9;
+  --ft-secondary-hover: #0284C7;
+  --ft-secondary-soft: rgba(14, 165, 233, 0.10);
+  --ft-accent: #F59E0B;
+  --ft-accent-soft: rgba(245, 158, 11, 0.12);
+  --ft-danger: #DC2626;
+  --ft-danger-soft: rgba(220, 38, 38, 0.10);
+  --ft-violet: #7C3AED;
+  --ft-violet-soft: rgba(124, 58, 237, 0.10);
+
+  /* Nutrition Metric Palette */
+  --ft-protein: #16A34A;
+  --ft-carbs: #0EA5E9;
+  --ft-fat: #F59E0B;
+  --ft-fiber: #10B981;
+  --ft-water: #0EA5E9;
+  --ft-ring-track: #E2E8F0;
+
+  /* Typography Colors */
+  --ft-text: #172033;
+  --ft-text-secondary: #475569;
+  --ft-text-muted: #64748B;
+  --ft-text-inverse: #FFFFFF;
+
+  /* Borders & Dividers */
+  --ft-border: #E2E8F0;
+  --ft-border-subtle: rgba(226, 232, 240, 0.72);
+  --ft-border-strong: #CBD5E1;
+
+  /* Elevation Shadows (soft Apple Health depth) */
+  --ft-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ft-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --ft-shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --ft-shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+  --ft-focus-ring: 0 0 0 3px rgba(22, 163, 74, 0.24);
+
+  /* Font Families & Type Scale */
+  --ft-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ft-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ft-text-xs: 0.75rem;      /* 12px */
+  --ft-text-sm: 0.875rem;     /* 14px */
+  --ft-text-base: 1rem;       /* 16px */
+  --ft-text-lg: 1.125rem;     /* 18px */
+  --ft-text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --ft-text-2xl: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+
+  /* Spacing & Layout Dimensions */
+  --ft-space-1: 0.25rem;
+  --ft-space-2: 0.5rem;
+  --ft-space-3: 0.75rem;
+  --ft-space-4: 1rem;
+  --ft-space-5: 1.25rem;
+  --ft-space-6: 1.5rem;
+  --ft-space-8: 2rem;
+
+  --ft-sidebar-w: 244px;
+  --ft-sidebar-collapsed-w: 72px;
+  --ft-header-h: 64px;
+  --ft-bottomnav-h: 60px;
+  --ft-container-max: 1360px;
+
+  /* Border Radii */
+  --ft-radius-sm: 0.5rem;     /* 8px */
+  --ft-radius-md: 0.75rem;    /* 12px */
+  --ft-radius-lg: 1rem;       /* 16px */
+  --ft-radius-xl: 1.25rem;    /* 20px */
+  --ft-radius-full: 9999px;
+
+  /* Motion */
+  --ft-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ft-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ft-dur-fast: 150ms;
+  --ft-dur-base: 220ms;
+  --ft-dur-slow: 480ms;
+
+  /* Z-index layers */
+  --ft-z-sticky: 20;
+  --ft-z-header: 30;
+  --ft-z-nav: 35;
+  --ft-z-modal: 50;
+  --ft-z-toast: 60;
+
+  /* Legacy short-alias variables (kept for backward compatibility) */
+  --bg: var(--ft-bg);
+  --card: var(--ft-card);
+  --card-subtle: var(--ft-card-subtle);
+  --primary: var(--ft-primary);
+  --primary-hover: var(--ft-primary-hover);
+  --secondary: var(--ft-secondary);
+  --accent: var(--ft-accent);
+  --danger: var(--ft-danger);
+  --text: var(--ft-text);
+  --text-muted: var(--ft-text-muted);
+  --border: var(--ft-border);
+}
+
+/* --------------------------------------------------------------------------
+   3. Design Tokens — Dark Mode
+   -------------------------------------------------------------------------- */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ft-bg: #0B1120;
+  --ft-card: #151E2E;
+  --ft-card-elevated: #1A2538;
+  --ft-card-subtle: #1C273A;
+  --ft-input-bg: #0B1120;
+  --ft-glass: rgba(21, 30, 46, 0.86);
+  --ft-overlay: rgba(2, 6, 23, 0.68);
+  --ft-skeleton-base: #1E293B;
+  --ft-skeleton-shine: #273449;
+
+  /* Brand & Semantic Accents */
+  --ft-primary: #22C55E;
+  --ft-primary-hover: #16A34A;
+  --ft-primary-soft: rgba(34, 197, 94, 0.14);
+  --ft-secondary: #38BDF8;
+  --ft-secondary-hover: #0EA5E9;
+  --ft-secondary-soft: rgba(56, 189, 248, 0.14);
+  --ft-accent: #FBBF24;
+  --ft-accent-soft: rgba(251, 191, 36, 0.14);
+  --ft-danger: #F87171;
+  --ft-danger-soft: rgba(248, 113, 113, 0.14);
+  --ft-violet: #A78BFA;
+  --ft-violet-soft: rgba(167, 139, 250, 0.14);
+
+  /* Nutrition Metric Palette */
+  --ft-protein: #22C55E;
+  --ft-carbs: #38BDF8;
+  --ft-fat: #FBBF24;
+  --ft-fiber: #34D399;
+  --ft-water: #38BDF8;
+  --ft-ring-track: #263348;
+
+  /* Typography Colors */
+  --ft-text: #F8FAFC;
+  --ft-text-secondary: #CBD5E1;
+  --ft-text-muted: #94A3B8;
+  --ft-text-inverse: #0B1120;
+
+  /* Borders & Dividers */
+  --ft-border: #293548;
+  --ft-border-subtle: rgba(41, 53, 72, 0.72);
+  --ft-border-strong: #3B4C66;
+
+  /* Elevation Shadows */
+  --ft-shadow-xs: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --ft-shadow-sm: 0 4px 12px -4px rgba(2, 6, 23, 0.45);
+  --ft-shadow-md: 0 12px 28px -8px rgba(2, 6, 23, 0.55);
+  --ft-shadow-lg: 0 24px 48px -12px rgba(2, 6, 23, 0.72);
+  --ft-focus-ring: 0 0 0 3px rgba(34, 197, 94, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   4. Base Reset & Typography Layer
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    font-family: var(--ft-font-sans);
+    background-color: var(--ft-bg);
+    color: var(--ft-text);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--ft-bg);
+    color: var(--ft-text);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    color: var(--ft-text);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--ft-focus-ring);
+  }
+
+  ::selection {
+    background-color: var(--ft-primary-soft);
+    color: var(--ft-text);
+  }
+
+  .font-mono-num {
+    font-family: var(--ft-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+/* --------------------------------------------------------------------------
+   5. Accessibility & Graceful Fallback Elements
+   -------------------------------------------------------------------------- */
+.ft-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--ft-radius-sm);
+  background-color: var(--ft-primary);
+  color: var(--ft-text-inverse);
+  font-size: var(--ft-text-sm);
+  font-weight: 600;
+  box-shadow: var(--ft-shadow-md);
+  transition: top var(--ft-dur-fast) var(--ft-ease-smooth);
+}
+
+.ft-skip-link:focus {
+  top: 1rem;
+}
+
+.ft-noscript {
+  max-width: 34rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+  border-radius: var(--ft-radius-lg);
+  border: 1px solid var(--ft-border);
+  background-color: var(--ft-card);
+  color: var(--ft-text);
+  text-align: center;
+  font-size: var(--ft-text-sm);
+  line-height: 1.6;
+  box-shadow: var(--ft-shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsive Application Shell & Layout Grids
+   -------------------------------------------------------------------------- */
+.ft-app-shell {
+  display: flex;
+  min-height: 100dvh;
+  background-color: var(--ft-bg);
+  color: var(--ft-text);
+}
+
+.ft-topbar {
+  background-color: var(--ft-glass);
+  border-bottom: 1px solid var(--ft-border);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  box-shadow: var(--ft-shadow-xs);
+}
+
+.ft-bottom-nav {
+  background-color: var(--ft-glass);
+  border-top: 1px solid var(--ft-border);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+.ft-page-container {
+  width: 100%;
+  max-width: var(--ft-container-max);
+  margin-inline: auto;
+}
+
+/* Reusable Responsive Grid Utilities */
+.ft-grid-kpi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ft-space-5);
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .ft-grid-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .ft-grid-kpi {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.ft-grid-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ft-space-4);
+}
+
+@media (min-width: 1024px) {
+  .ft-grid-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ft-grid-charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ft-space-5);
+}
+
+@media (min-width: 1024px) {
+  .ft-grid-charts {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.ft-grid-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ft-space-6);
+  align-items: start;
+}
+
+@media (min-width: 1280px) {
+  .ft-grid-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.ft-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ft-space-4);
+}
+
+/* --------------------------------------------------------------------------
+   7. Surface, Card & Component Primitives
+   -------------------------------------------------------------------------- */
+.ft-card {
+  background-color: var(--ft-card);
+  border: 1px solid var(--ft-border);
+  border-radius: var(--ft-radius-lg);
+  padding: var(--ft-space-5);
+  box-shadow: var(--ft-shadow-xs);
+  transition: border-color var(--ft-dur-fast) var(--ft-ease-smooth),
+              box-shadow var(--ft-dur-base) var(--ft-ease-smooth),
+              transform var(--ft-dur-base) var(--ft-ease-smooth);
+}
+
+.ft-card-interactive:hover {
+  border-color: var(--ft-border-strong);
+  box-shadow: var(--ft-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.ft-card-inset {
+  background-color: var(--ft-card-subtle);
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: var(--ft-radius-md);
+  padding: var(--ft-space-4);
+}
+
+.ft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--ft-radius-sm);
+  font-size: var(--ft-text-sm);
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.575rem 0.95rem;
+  transition: background-color var(--ft-dur-fast) var(--ft-ease-smooth),
+              border-color var(--ft-dur-fast) var(--ft-ease-smooth),
+              color var(--ft-dur-fast) var(--ft-ease-smooth),
+              transform var(--ft-dur-fast) var(--ft-ease-smooth);
+}
+
+.ft-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ft-btn-primary {
+  background-color: var(--ft-primary);
+  color: var(--ft-text-inverse);
+}
+
+.ft-btn-primary:hover:not(:disabled) {
+  background-color: var(--ft-primary-hover);
+}
+
+.ft-btn-secondary {
+  background-color: var(--ft-card);
+  color: var(--ft-text);
+  border: 1px solid var(--ft-border);
+}
+
+.ft-btn-secondary:hover:not(:disabled) {
+  background-color: var(--ft-card-subtle);
+  border-color: var(--ft-border-strong);
+}
+
+.ft-btn-ghost {
+  background-color: transparent;
+  color: var(--ft-text-muted);
+}
+
+.ft-btn-ghost:hover:not(:disabled) {
+  background-color: var(--ft-card-subtle);
+  color: var(--ft-text);
+}
+
+.ft-input {
+  width: 100%;
+  border-radius: var(--ft-radius-sm);
+  border: 1px solid var(--ft-border);
+  background-color: var(--ft-input-bg);
+  color: var(--ft-text);
+  font-size: var(--ft-text-sm);
+  padding: 0.5rem 0.75rem;
+  transition: border-color var(--ft-dur-fast) var(--ft-ease-smooth),
+              box-shadow var(--ft-dur-fast) var(--ft-ease-smooth);
+}
+
+.ft-input::placeholder {
+  color: var(--ft-text-muted);
+}
+
+.ft-input:focus {
+  border-color: var(--ft-primary);
+  box-shadow: var(--ft-focus-ring);
+  outline: none;
+}
+
+/* Progress Bars & Activity Rings */
+.ft-progress-track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: var(--ft-radius-full);
+  background-color: var(--ft-ring-track);
+  overflow: hidden;
+}
+
+.ft-progress-fill {
+  height: 100%;
+  border-radius: var(--ft-radius-full);
+  transition: width var(--ft-dur-slow) var(--ft-ease-spring);
+}
+
+/* --------------------------------------------------------------------------
+   8. Subtle Motion, Page Transitions & Skeleton Loading
+   -------------------------------------------------------------------------- */
+@keyframes ft-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ft-page-enter {
+  animation: ft-page-in var(--ft-dur-base) var(--ft-ease-smooth) both;
+}
+
+@keyframes ft-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ft-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ft-skeleton-base) 25%,
+    var(--ft-skeleton-shine) 50%,
+    var(--ft-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: ft-shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--ft-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   9. Density, Safe Areas & Reduced Motion
+   -------------------------------------------------------------------------- */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.compact-mode main .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+.compact-mode .ft-card {
+  padding: var(--ft-space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+} /* end @layer components */
+
+/* --------------------------------------------------------------------------
+   10. Custom Subtle Scrollbars
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: var(--ft-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   11. Print Stylesheet (clean exported daily/weekly reports)
+   -------------------------------------------------------------------------- */
+@media print {
+  :root,
+  .dark {
+    --ft-bg: #FFFFFF;
+    --ft-card: #FFFFFF;
+    --ft-text: #0F172A;
+    --ft-text-muted: #475569;
+    --ft-border: #CBD5E1;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  aside,
+  header,
+  nav[aria-label="Mobile navigation"],
+  .ft-skip-link {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  section,
+  .ft-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

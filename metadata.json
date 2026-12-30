@@ -1,0 +1,6 @@
+{
+  "name": "FitTrack",
+  "description": "Smart diet, nutrition, hydration, workout, and sustainable weight loss tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

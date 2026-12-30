@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>FitTrack — Track. Improve. Transform.</title>
+    <meta
+      name="description"
+      content="Smart diet, nutrition, hydration, workout, and sustainable weight loss tracker."
+    />
+    <meta property="og:title" content="FitTrack — Track. Improve. Transform." />
+    <meta
+      property="og:description"
+      content="Smart diet, nutrition, hydration, workout, and sustainable weight loss tracker."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Color scheme & dynamic browser chrome tint -->
+    <meta name="color-scheme" content="light dark" />
+    <meta id="fittrack-theme-color" name="theme-color" content="#F5F7FA" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F7FA" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1120" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Progressive Web App & iOS Home Screen metadata -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FitTrack" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+    <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Anti-FOUC theme bootstrapper: applies saved theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('fittrack-theme');
+          var isDark =
+            saved === 'dark' ||
+            (saved === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', Boolean(isDark));
+          root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          var meta = document.getElementById('fittrack-theme-color');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#0B1120' : '#F5F7FA');
+          }
+        } catch (e) {
+          /* Ignore storage errors in restricted contexts */
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:text-emerald-100">
+    <a href="#main-content" class="ft-skip-link">Skip to main content</a>
+    <noscript>
+      <div class="ft-noscript">
+        <strong>FitTrack requires JavaScript</strong> to calculate nutrition, sync offline logs, and render interactive progress charts. Please enable JavaScript and reload this page.
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

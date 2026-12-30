@@ -1,28 +1,20 @@
-# 💪 TransformTrack – Smart Fitness & Nutrition Tracker
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-**Track. Improve. Transform.**
+# Run and deploy your AI Studio app
 
-TransformTrack is a modern, intelligent fitness and nutrition tracking web application designed to help users achieve their weight-loss and fitness goals through smarter daily tracking and data-driven insights.
+This contains everything you need to run your app locally.
 
-Monitor your calories, macronutrients, food intake, water consumption, workouts, body weight, sleep, and overall fitness progress — all in one clean and intuitive dashboard.
+View your app in AI Studio: https://ai.studio/apps/6a4bb0fd-0257-456e-813b-b4984b51c7ca
 
-### ✨ Key Features
+## Run Locally
 
-- 🔥 Daily calorie and macronutrient tracking
-- 🍗 Smart food logging and nutrition calculator
-- 💧 Daily water intake tracking
-- ⚖️ Weight loss and body measurement tracking
-- 🏋️ Workout and exercise tracking
-- 📊 Interactive analytics and progress charts
-- 🍱 Custom meal planner and recipe builder
-- 📅 Daily habit and sleep tracking
-- 🤖 AI-powered food recognition and nutrition insights
-- 📱 Responsive and mobile-friendly interface
-- 🌙 Light and dark themes
-- 📈 Weekly and monthly fitness reports
+**Prerequisites:**  Node.js
 
-### 🎯 Our Mission
 
-To make fitness tracking simple, accessible, and effective by bringing nutrition, exercise, and lifestyle management together in one platform.
-
-**Your journey. Your progress. Your transformation.**
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
