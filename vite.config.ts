@@ -6,7 +6,8 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
-  return {
+  base: '/Transform-Track/', 
+    return {
     plugins: [
       react(),
       tailwindcss(),
